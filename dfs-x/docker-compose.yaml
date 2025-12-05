@@ -1,0 +1,53 @@
+version: "3.8"
+
+services:
+  master:
+    build:
+      context: ./docker
+      dockerfile: master.Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgres://user:password@postgres:5432/dbname
+    networks:
+      - dfs-network
+
+  datanode:
+    build:
+      context: ./docker
+      dockerfile: datanode.Dockerfile
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+    networks:
+      - dfs-network
+
+  client:
+    build:
+      context: ./docker
+      dockerfile: client.Dockerfile
+    ports:
+      - "3000:3000"
+    networks:
+      - dfs-network
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: dbname
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dfs-network
+
+networks:
+  dfs-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

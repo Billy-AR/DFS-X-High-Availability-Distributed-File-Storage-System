@@ -1,0 +1,51 @@
+# Dependencies (akan di-install ulang di container)
+node_modules/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Documentation
+README.md
+docs/
+
+# Test files
+*.test.ts
+*.spec.ts
+__tests__/
+coverage/
+
+# Environment files
+.env
+.env.*
+
+# Kubernetes configs (tidak perlu di dalam image)
+k8s/
+
+# Docker files
+docker-compose.yaml
+.dockerignore
+Dockerfile*
+
+# Scripts
+scripts/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary
+tmp/
+temp/
+
+# Data (local development)
+data/
+chunks/
